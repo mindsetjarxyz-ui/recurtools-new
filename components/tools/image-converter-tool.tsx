@@ -24,7 +24,20 @@ const FORMATS: { value: Format; label: string; ext: string }[] = [
 ]
 const MAX_FILES = 30
 
-type Item = { id: string; file: File; result?: Blob; error?: string }
+type Item = { id: string; file: File; result?: Blob; name?: string; error?: string }
+
+/** Gives every successful item a distinct output name (test-image.webp, test-image-1.webp, …). */
+function withUniqueNames(items: Item[], ext: string): Item[] {
+  const used = new Set<string>()
+  return items.map((item) => {
+    if (!item.result) return item
+    const base = baseName(item.file.name)
+    let name = `${base}.${ext}`
+    for (let n = 1; used.has(name.toLowerCase()); n++) name = `${base}-${n}.${ext}`
+    used.add(name.toLowerCase())
+    return { ...item, name }
+  })
+}
 
 export function ImageConverterTool() {
   const [items, setItems] = useState<Item[]>([])
@@ -76,13 +89,13 @@ export function ImageConverterTool() {
       }
       setProgress((i + 1) / items.length)
     }
-    setItems(next)
+    setItems(withUniqueNames(next, ext))
     setProgress(null)
   }
 
   const downloadAll = async () => {
     for (const item of successes) {
-      downloadBlob(item.result!, `${baseName(item.file.name)}.${ext}`)
+      downloadBlob(item.result!, item.name ?? `${baseName(item.file.name)}.${ext}`)
       await new Promise((r) => setTimeout(r, 350))
     }
   }
@@ -211,7 +224,7 @@ export function ImageConverterTool() {
 
 function ResultRow({ item, ext }: { item: Item; ext: string }) {
   const url = useObjectUrl(item.result)
-  const name = `${baseName(item.file.name)}.${ext}`
+  const name = item.name ?? `${baseName(item.file.name)}.${ext}`
   return (
     <li className="flex min-w-0 items-center gap-3 rounded-lg border border-border p-2.5">
       <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
