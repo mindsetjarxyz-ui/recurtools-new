@@ -67,8 +67,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="privacy-heading" className="px-4 pb-16 sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 rounded-2xl bg-primary-soft p-6 sm:flex-row sm:items-center sm:p-8">
+      <section aria-labelledby="privacy-heading" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <div className="flex flex-col gap-4 rounded-2xl bg-primary-soft p-6 sm:flex-row sm:items-center sm:p-8">
           <ShieldCheck className="size-8 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
           <div className="flex flex-col gap-1">
             <h2 id="privacy-heading" className="text-lg font-semibold">
