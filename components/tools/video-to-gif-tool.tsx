@@ -232,12 +232,14 @@ export function VideoToGifTool() {
             <>
               <StatusMessage tone="success">Your GIF is ready. Size: {formatBytes(result.size)}</StatusMessage>
               <MediaFrame>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={resultUrl}
-                  alt="Preview of your animated GIF"
-                  className="block h-auto max-h-[55vh] w-auto max-w-full"
-                />
+                <div className="aspect-auto w-full max-w-96">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={resultUrl}
+                    alt="Preview of your animated GIF"
+                    className="block h-auto w-full max-w-full object-contain"
+                  />
+                </div>
               </MediaFrame>
               <div className="flex flex-wrap gap-3">
                 <PrimaryButton onClick={() => downloadBlob(result, `${baseName(file.name)}.gif`)}>
